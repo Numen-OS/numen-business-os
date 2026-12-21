@@ -1,1 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Numen Business OS</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #0f172a;
+      --primary-hover: #1e293b;
+      --accent: #2563eb;
+      --danger: #dc2626;
+      --success: #059669;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Layout */
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 { font-size: 1.1rem; font-weight: 600; letter-spacing: 0.4px; }
+    header span { font-size: 0.8rem; color: #cbd5e1; }
+
+    nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+      gap: 4px;
+    }
+    nav button {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    nav button.active {
+      color: var(--primary);
+      border-bottom-color: var(--accent);
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    section { display: none; }
+    section.active { display: block; }
+
+    /* Cards & Grids */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .kpi-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .kpi-value { font-size: 1.5rem; font-weight: 700; margin-top: 4px; }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label { display: block; font-size: 0.82rem; font-weight: 500; margin-bottom: 4px; color: var(--text); }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      background: #fff;
+      color: var(--text);
+    }
+    button.btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    button.btn:hover { background: var(--primary-hover); }
+    button.btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.btn-danger {
+      background: var(--danger);
+      color: #fff;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td {
+      text-align: left;
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { font-size: 0.78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge-ok { background: #ecfdf5; color: var(--success); }
+    .badge-warn { background: #fef2f2; color: var(--danger); }
+
+    .actions-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .notice {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>NUMEN BUSINESS OS</h1>
+      <span id="headerBizName">Configure Business Profile</span>
+    </div>
+    <span id="headerRole">B2B / B2C</span>
+  </header>
+
+  <nav id="tabs">
+    <button class="active" data-tab="dashboard">Analytics</button>
+    <button data-tab="profile">Business Profile</button>
+    <button data-tab="inventory">ERP &amp; Stock</button>
+    <button data-tab="billing">Billing &amp; Khata</button>
+    <button data-tab="network">Dead Stock Network</button>
+    <button data-tab="data">Data Hub</button>
+  </nav>
+
+  <main>
+    <!-- ANALYTICS -->
+    <section id="dashboard" class="active">
+      <div class="grid">
+        <div class="card">
+          <div class="kpi-label">Total Stock Value</div>
+          <div class="kpi-value" id="kpiStockValue">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Total SKUs</div>
+          <div class="kpi-value" id="kpiSkus">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Total Billed</div>
+          <div class="kpi-value" id="kpiSales">0</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Dead / Excess Items</div>
+          <div class="kpi-value" id="kpiDead">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Business Health Snapshot</h2>
+        <p class="notice" id="healthSummary">Add your business profile and inventory items to generate stock optimization insights.</p>
+      </div>
+    </section>
+
+    <!-- BUSINESS PROFILE -->
+    <section id="profile">
+      <div class="card">
+        <h2>Business Profile Setup</h2>
+        <p class="notice">Start here. This information defines your entity type and privacy preferences across Numen.</p>
+        <form id="profileForm">
+          <div class="form-grid">
+            <div>
+              <label for="bizName">Business Name</label>
+              <input id="bizName" required placeholder="e.g. Velora Foods" />
+            </div>
+            <div>
+              <label for="bizType">Business Model</label>
+              <select id="bizType">
+                <option value="Retailer">Retailer (B2C)</option>
+                <option value="Wholesaler">Wholesaler (B2B)</option>
+                <option value="Manufacturer">Manufacturer</option>
+                <option value="Exporter">Exporter / Global Trade</option>
+              </select>
+            </div>
+            <div>
+              <label for="bizCategory">Primary Category</label>
+              <input id="bizCategory" placeholder="e.g. Agri Commodities, Dry Fruits" />
+            </div>
+            <div>
+              <label for="bizCity">City / Region</label>
+              <input id="bizCity" placeholder="e.g. Maharashtra, India" />
+            </div>
+            <div>
+              <label for="bizPrivacy">Network Privacy Default</label>
+              <select id="bizPrivacy">
+                <option value="private">Private (Hidden until approved)</option>
+                <option value="anonymous">Anonymous Stock Listing Only</option>
+                <option value="verified">Visible to Verified Owners</option>
+              </select>
+            </div>
+            <div>
+              <label for="bizContact">Contact Email / Phone</label>
+              <input id="bizContact" placeholder="info@numenglobal.co.in" />
+            </div>
+          </div>
+          <button type="submit" class="btn">Save Profile</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ERP & STOCK -->
+    <section id="inventory">
+      <div class="card">
+        <h2>Add Inventory Item</h2>
+        <form id="inventoryForm">
+          <div class="form-grid">
+            <div>
+              <label for="itemName">Item Name / SKU</label>
+              <input id="itemName" required placeholder="e.g. Raw Cashews W320" />
+            </div>
+            <div>
+              <label for="itemQty">Quantity</label>
+              <input id="itemQty" type="number" min="0" required placeholder="100" />
+            </div>
+            <div>
+              <label for="itemUnit">Unit</label>
+              <input id="itemUnit" value="kg" />
+            </div>
+            <div>
+              <label for="itemCost">Unit Cost</label>
+              <input id="itemCost" type="number" min="0" step="0.01" required placeholder="650" />
+            </div>
+            <div>
+              <label for="itemStatus">Stock Movement</label>
+              <select id="itemStatus">
+                <option value="Active">Active</option>
+                <option value="Slow">Slow Moving</option>
+                <option value="Dead">Dead / Excess Stock</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn">Add to Inventory</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Current Stock Ledger</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Unit Cost</th>
+                <th>Total Value</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- BILLING & KHATA -->
+    <section id="billing">
+      <div class="card">
+        <h2>Record B2B / B2C Invoice</h2>
+        <form id="billForm">
+          <div class="form-grid">
+            <div>
+              <label for="billParty">Customer / Party Name</label>
+              <input id="billParty" required placeholder="Party Name" />
+            </div>
+            <div>
+              <label for="billSegment">Segment</label>
+              <select id="billSegment">
+                <option value="B2B">B2B (Wholesale)</option>
+                <option value="B2C">B2C (Retail)</option>
+              </select>
+            </div>
+            <div>
+              <label for="billAmount">Amount</label>
+              <input id="billAmount" type="number" min="0" step="0.01" required placeholder="25000" />
+            </div>
+            <div>
+              <label for="billStatus">Payment Status</label>
+              <select id="billStatus">
+                <option value="Paid">Paid</option>
+                <option value="Khata">Pending (Khata)</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn">Save Invoice</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Invoice &amp; Khata Ledger</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Party</th>
+                <th>Segment</th>
+                <th>Amount</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="billBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEAD STOCK NETWORK -->
+    <section id="network">
+      <div class="card">
+        <h2>Peer-to-Peer Dead Stock Exchange</h2>
+        <p class="notice">Items marked as "Dead / Excess Stock" in ERP &amp; Stock appear here. Sharing obeys your Business Profile privacy setting.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Available Qty</th>
+                <th>Book Value</th>
+                <th>Visibility</th>
+              </tr>
+            </thead>
+            <tbody id="networkBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATA HUB -->
+    <section id="data">
+      <div class="card">
+        <h2>Data Hub (Local Backup &amp; Export)</h2>
+        <p class="notice">All data is currently stored locally in your browser. Export a JSON backup anytime.</p>
+        <div class="actions-row">
+          <button class="btn" id="exportJsonBtn">Export JSON Backup</button>
+          <button class="btn btn-secondary" id="exportCsvBtn">Export Inventory CSV</button>
+          <button class="btn btn-danger" id="clearDataBtn">Reset All Data</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "numen_business_os_v1";
+
+    const defaultState = {
+      profile: { name: "", type: "Retailer", category: "", city: "", privacy: "private", contact: "" },
+      inventory: [],
+      bills: []
+    };
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+    }
+
+    // Tabs
+    document.querySelectorAll("#tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#tabs button").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll("main section").forEach(s => s.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Profile Form
+    document.getElementById("profileForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.profile = {
+        name: document.getElementById("bizName").value.trim(),
+        type: document.getElementById("bizType").value,
+        category: document.getElementById("bizCategory").value.trim(),
+        city: document.getElementById("bizCity").value.trim(),
+        privacy: document.getElementById("bizPrivacy").value,
+        contact: document.getElementById("bizContact").value.trim()
+      };
+      saveState();
+      alert("Business profile saved.");
+    });
+
+    // Inventory Form
+    document.getElementById("inventoryForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.inventory.push({
+        id: Date.now(),
+        name: document.getElementById("itemName").value.trim(),
+        qty: Number(document.getElementById("itemQty").value),
+        unit: document.getElementById("itemUnit").value.trim() || "units",
+        cost: Number(document.getElementById("itemCost").value),
+        status: document.getElementById("itemStatus").value
+      });
+      e.target.reset();
+      document.getElementById("itemUnit").value = "kg";
+      saveState();
+    });
+
+    window.deleteItem = function(id) {
+      state.inventory = state.inventory.filter(i => i.id !== id);
+      saveState();
+    };
+
+    // Billing Form
+    document.getElementById("billForm").addEventListener("submit", e => {
+      e.preventDefault();
+      state.bills.unshift({
+        date: new Date().toLocaleDateString(),
+        party: document.getElementById("billParty").value.trim(),
+        segment: document.getElementById("billSegment").value,
+        amount: Number(document.getElementById("billAmount").value),
+        status: document.getElementById("billStatus").value
+      });
+      e.target.reset();
+      saveState();
+    });
+
+    // Exports
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      downloadBlob(blob, "numen-os-backup.json");
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const rows = [["Item", "Qty", "Unit", "Unit Cost", "Total Value", "Status"]];
+      state.inventory.forEach(i => rows.push([i.name, i.qty, i.unit, i.cost, (i.qty * i.cost).toFixed(2), i.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadBlob(new Blob([csv], { type: "text/csv" }), "numen-inventory.csv");
+    });
+
+    document.getElementById("clearDataBtn").addEventListener("click", () => {
+      if (confirm("Clear all saved data in this browser?")) {
+        state = { ...defaultState };
+        saveState();
+      }
+    });
+
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function renderAll() {
+      // Header & Profile inputs
+      document.getElementById("headerBizName").textContent = state.profile.name || "Configure Business Profile";
+      document.getElementById("headerRole").textContent = state.profile.type || "B2B / B2C";
+
+      document.getElementById("bizName").value = state.profile.name || "";
+      document.getElementById("bizType").value = state.profile.type || "Retailer";
+      document.getElementById("bizCategory").value = state.profile.category || "";
+      document.getElementById("bizCity").value = state.profile.city || "";
+      document.getElementById("bizPrivacy").value = state.profile.privacy || "private";
+      document.getElementById("bizContact").value = state.profile.contact || "";
+
+      // KPIs
+      const stockVal = state.inventory.reduce((sum, i) => sum + (i.qty * i.cost), 0);
+      const salesVal = state.bills.reduce((sum, b) => sum + b.amount, 0);
+      const deadItems = state.inventory.filter(i => i.status === "Dead");
+
+      document.getElementById("kpiStockValue").textContent = stockVal.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      document.getElementById("kpiSkus").textContent = state.inventory.length;
+      document.getElementById("kpiSales").textContent = salesVal.toLocaleString(undefined, { maximumFractionDigits: 0 });
+      document.getElementById("kpiDead").textContent = deadItems.length;
+
+      const summary = state.inventory.length === 0
+        ? "Add your business profile and inventory items to generate stock optimization insights."
+        : `Tracking ${state.inventory.length} SKU(s) worth ${stockVal.toLocaleString()}. ${deadItems.length} item(s) flagged as Dead/Excess Stock for peer network review.`;
+      document.getElementById("healthSummary").textContent = summary;
+
+      // Inventory Table
+      const invBody = document.getElementById("inventoryBody");
+      invBody.innerHTML = state.inventory.map(i => `
+        <tr>
+          <td>${i.name}</td>
+          <td>${i.qty} ${i.unit}</td>
+          <td>${i.cost.toLocaleString()}</td>
+          <td>${(i.qty * i.cost).toLocaleString()}</td>
+          <td><span class="badge ${i.status === "Dead" ? "badge-warn" : "badge-ok"}">${i.status}</span></td>
+          <td><button class="btn btn-danger" onclick="deleteItem(${i.id})">Remove</button></td>
+        </tr>
+      `).join("") || `<tr><td colspan="6" style="color:#6b7280;">No inventory added yet.</td></tr>`;
+
+      // Bills Table
+      const billBody = document.getElementById("billBody");
+      billBody.innerHTML = state.bills.map(b => `
+        <tr>
+          <td>${b.date}</td>
+          <td>${b.party}</td>
+          <td>${b.segment}</td>
+          <td>${b.amount.toLocaleString()}</td>
+          <td><span class="badge ${b.status === "Khata" ? "badge-warn" : "badge-ok"}">${b.status}</span></td>
+        </tr>
+      `).join("") || `<tr><td colspan="5" style="color:#6b7280;">No invoices recorded yet.</td></tr>`;
+
+      // Network Table
+      const netBody = document.getElementById("networkBody");
+      netBody.innerHTML = deadItems.map(i => `
+        <tr>
+          <td>${i.name}</td>
+          <td>${i.qty} ${i.unit}</td>
+          <td>${(i.qty * i.cost).toLocaleString()}</td>
+          <td>${state.profile.privacy}</td>
+        </tr>
+      `).join("") || `<tr><td colspan="4" style="color:#6b7280;">No dead stock flagged yet.</td></tr>`;
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
 
